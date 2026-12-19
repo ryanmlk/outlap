@@ -117,7 +117,12 @@ Security (§12) is built into each week's features, not saved for the end: auth 
 
 Deliverables, all committed to `docs/design/`:
 
-1. **Navigation map:** every page and how a user reaches it.
+0. **Design system (first, before anything else):**
+   - Built by the developer with a separate design agent. The developer decides the look and feel with that agent, so this PRD doesn't specify it.
+   - The agent gets its context from [`docs/design/design-system-brief.md`](design/design-system-brief.md): what the app is, the components and charts needed, sport conventions, constraints and the hand-back format. A starter prompt is in [`docs/design/design-agent-prompt.md`](design/design-agent-prompt.md).
+   - Output goes in `docs/design/system/`: tokens for light and dark, component specs, chart guidelines, a Clerk appearance mapping and accessibility notes.
+   - The navigation map and screens are built from it.
+1. **Navigation map:** every page and how a user reaches it. Starts once the design system is done.
 2. **Screen designs** (mockups at desktop and phone width) for:
    - Home (latest event, favourite drivers' recent results)
    - Season and event pages
@@ -127,10 +132,7 @@ Deliverables, all committed to `docs/design/`:
    - Analyst chat (streaming, "Data used" panel, inline chart, offline state with examples, daily limit reached)
    - Login/sign-up (Clerk components styled to match), account (favourites, saved comparisons, download my data, delete account), shared comparison view
    - Admin: security page (audit log, alerts, kill switches), API docs, permissions (granting the demo account API docs access)
-3. **Visual language:**
-   - Colour tokens (light and dark), typography and chart styling.
-   - Team colours and logos, plus driver photos (§4.1).
-   - The placeholder look used when images are switched off.
+3. **Visual language:** covered by the design system (item 0), including team colours and logos, driver photos (§4.1), and the placeholder look used when images are switched off.
 4. **Data model:** an ERD of the tables in §9, with keys, indexes and size estimates.
 5. **API contract:** the list of route handlers with request and response shapes.
 6. **Analyst tool list:** each tool's name, parameters, returned shape and the SQL it runs.
@@ -719,6 +721,7 @@ Facts checked against Vercel's docs on 2026-12-14; re-check at deployment.
 - **Route manifest and API docs:** admins only, plus a demo account the admin grants access to (§12.4).
 - **GitHub:** the whole project is managed on GitHub, with tasks in a GitHub Project. Design tasks go in first; Phase 1 tasks are organised once the designs and navigation map are done (§16).
 - **graphify** keeps the project's knowledge graph, which is updated after every commit to `main` (§16).
+- **Design system comes first in Phase 0.** The developer builds it with a separate design agent, which gets context from the design system brief. Look and feel are decided there, not in this PRD (§6, item 0).
 
 ### Calls made in this document (please check)
 - Coverage is 2023–2026, all session types.
