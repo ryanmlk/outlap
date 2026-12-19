@@ -1,0 +1,54 @@
+# Refreshes the graphify knowledge graph after every push to main.
+# Code is re-extracted with AST only (no LLM, no API key). Doc changes are
+# flagged as pending and refreshed locally with `/graphify --update`.
+name: graphify update
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "graphify-out/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: graphify-update
+  cancel-in-progress: false
+
+jobs:
+  update-graph:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install graphify
+        run: pip install "graphifyy==0.9.125"
+
+      - name: Update graph (AST only)
+        run: |
+          if [ ! -f graphify-out/graph.json ]; then
+            echo "No graph yet; build it locally with /graphify and commit graphify-out/."
+            exit 0
+          fi
+          graphify update .
+          graphify check-update . || true
+
+      - name: Commit refreshed graph
+        run: |
+          if [ -z "$(git status --porcelain graphify-out)" ]; then
+            echo "Graph unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add graphify-out
+          git commit -m "chore(graphify): refresh knowledge graph [skip ci]"
+          git push
