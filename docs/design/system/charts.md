@@ -64,6 +64,6 @@ Show all 20 lines, but never 20 colours at once: by default only favourites (max
 
 1. Every colour-coded thing has a non-colour twin: letters, shapes, line styles, hatching, signs, arrows, labels.
 2. Default views mute most series so only a few colours compete.
-3. Deltas use blue/rose (safe for red-green deficiency), never green/red.
+3. Time deltas use blue/rose (safe for red-green deficiency). Position changes use green ▲ / rose ▼, where the arrow and number always carry the meaning.
 4. The categorical palette is validated for CVD separation; team colours are not guaranteed distinct, so dashing and labels carry identity.
 5. Every chart has a Table view and an `aria-label` that states the takeaway.

@@ -8,9 +8,9 @@ Places gained, lost or unchanged since the start (or since a given lap).
 
 ## Variants
 
-- Gained: `delta-gain` (blue) ▲2. Lost: `delta-loss` (rose) ▼3. Same: `delta-neutral` ●.
+- Gained: `position-gain` (green) ▲2. Lost: `delta-loss` (rose) ▼3. Same: `delta-neutral` ●.
 
 ## Accessibility
 
-- Shape and sign carry the meaning; colour is a third cue (blue/rose is distinguishable for red-green colour blindness).
+- The arrow and number carry the meaning; colour is a third cue. Green and rose can look alike to red-green colour-blind users, so ▲/▼ must always be shown.
 - Accessible text: “Gained 2 places”.

@@ -52,10 +52,10 @@ Neutrals are cool graphite. Each theme has four surface steps; text has three em
 | Accent | `accent`, `accent-hover`, `accent-ink`, `accent-soft`, `accent-soft-ink`, `focus` | Primary buttons, links, active nav, favourite rows, focus ring |
 | Feedback | `info`, `success`, `warning`, `danger` (+ `-bg`, `-border`), `danger-fill` | Alerts, toasts, status pills, validation |
 | Sport | `tyre-*`, `timing-*`, `flag-*`, `overlay-*` | Only for their sport meaning |
-| Deltas | `delta-gain` (blue), `delta-loss` (rose), `delta-neutral` | Positions gained/lost, faster/slower — a colour-blind-safe pair |
+| Deltas | `position-gain` (green ▲), `delta-gain` (blue), `delta-loss` (rose), `delta-neutral` | Places gained (green ▲) / lost (rose ▼); faster (blue) / slower (rose) time deltas |
 | Charts | `chart-*`, `cat-1` … `cat-8` | Chart chrome; categorical slots for series that are not teams or compounds |
 
-**Why blue/rose for deltas, not green/red?** Green and red already mean *personal best* and *soft tyre* to fans, and they are the pair most often confused by colour-blind users. Blue against rose differs in both hue and lightness.
+**Places gained are green ▲**, matching how fans read position changes. Time deltas stay blue (faster) / rose (slower), since green already means *personal best* in timing. Green ▲ and rose ▼ can be confused by red-green colour-blind users, so the arrow and number are always shown.
 
 **Team colours** come from the data each season and are not tokens. The team-colour rule (in *Chart guidelines*) adjusts any team colour to 3:1 against the chart surface in each theme and picks a legible ink for placeholders.
 

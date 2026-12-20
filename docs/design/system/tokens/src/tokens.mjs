@@ -64,8 +64,9 @@ export const colors = [
  ['overlay-red','rgba(239, 68, 68, 0.18)','rgba(220, 38, 38, 0.12)','Red-flag band.'],
  ['overlay-rain','rgba(96, 165, 250, 0.14)','rgba(37, 99, 235, 0.10)','Rain strip/band from weather data.'],
  // Deltas and position change (colour-blind safe pair: blue / rose)
- ['delta-gain','#60a5fa','#1d4ed8','Faster / places gained. Always with “−” time sign or ▲ and the number.'],
- ['delta-loss','#fb7185','#be123c','Slower / places lost. Always with “+” time sign or ▼ and the number.'],
+ ['delta-gain','#60a5fa','#1d4ed8','Faster lap or sector delta. Always with the “−” sign.'],
+ ['delta-loss','#fb7185','#be123c','Slower delta and places lost. Always with the “+” sign or ▼ and the number.'],
+ ['position-gain','#5fd08b','#166534','Places gained: green ▲ with the number (▲2). Paired with delta-loss ▼ for places lost.'],
  ['delta-neutral','{ink-subtle}','{ink-subtle}','No change (●, “0”).'],
  // Chart chrome
  ['chart-bg','{surface-1}','{surface-1}','Plot background.'],

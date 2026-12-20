@@ -165,7 +165,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
 
 /* ---------- Position change ---------- */
 .ol-pos { display: inline-flex; align-items: center; gap: 2px; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.ol-pos--up { color: var(--delta-gain); }
+.ol-pos--up { color: var(--position-gain); }
 .ol-pos--down { color: var(--delta-loss); }
 .ol-pos--same { color: var(--delta-neutral); }
 

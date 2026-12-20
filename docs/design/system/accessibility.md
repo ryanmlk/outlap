@@ -52,6 +52,9 @@ Every text/background pair the system uses, computed from `tokens.json` (WCAG 2.
 | `delta-gain` | `surface-2` | 6.51 ✓ | 5.98 ✓ | 4.5:1 |
 | `delta-loss` | `surface-1` | 6.67 ✓ | 6.29 ✓ | 4.5:1 |
 | `delta-loss` | `surface-2` | 6.15 ✓ | 5.60 ✓ | 4.5:1 |
+| `position-gain` | `surface-1` | 9.31 ✓ | 7.13 ✓ | 4.5:1 |
+| `position-gain` | `surface-2` | 8.57 ✓ | 6.36 ✓ | 4.5:1 |
+| `position-gain` | `accent-soft` | 7.61 ✓ | 6.44 ✓ | 4.5:1 |
 | `ink` | `timing-overall-bg` | 14.18 ✓ | 15.81 ✓ | 4.5:1 |
 | `ink` | `timing-personal-bg` | 13.57 ✓ | 16.38 ✓ | 4.5:1 |
 | `ink` | `info-bg` | 13.76 ✓ | 16.14 ✓ | 4.5:1 |
@@ -82,6 +85,7 @@ Every text/background pair the system uses, computed from `tokens.json` (WCAG 2.
 | `chart-crosshair` | `surface-1` | 10.89 ✓ | 10.31 ✓ | 3:1 |
 | `delta-gain` | `surface-1` | 7.07 ✓ | 6.70 ✓ | 3:1 |
 | `delta-loss` | `surface-1` | 6.67 ✓ | 6.29 ✓ | 3:1 |
+| `position-gain` | `surface-1` | 9.31 ✓ | 7.13 ✓ | 3:1 |
 
 Notes:
 - `ink-disabled` is used only for disabled controls, which WCAG exempts; it never carries information.
