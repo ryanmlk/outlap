@@ -10,6 +10,18 @@ One horizontal bar per driver showing tyre compound by lap range (Gantt-like).
 - Pit stop: the gap itself; hover shows lap, stationary time, compound change.
 - Overlays from RaceOverlays drawn behind all rows.
 
+## Variants
+
+- Full field (all drivers) and Pair (two drivers in a comparison).
+
+## States
+
+- Hover/focus a segment: tooltip with compound, new/used, laps from–to; other rows fade to 60%. Missing data for a stint: hatched neutral segment “Unknown”.
+
+## Sizes and spacing
+
+- Row 24px, bar 14px, rows `space-1` apart, driver column 64px.
+
 ## Responsive
 
 - Bar track min width 480px; at phone width the strip scrolls with the driver column sticky.
@@ -18,3 +30,4 @@ One horizontal bar per driver showing tyre compound by lap range (Gantt-like).
 
 - Letters in segments mean compounds never rely on hue; a legend of the compounds used sits above.
 - Table view: driver, stint, compound, new/used, laps from–to.
+- Keyboard and focus order: Plot is one tab stop; ↑/↓ moves between drivers, ←/→ between stints; the tooltip mirrors to the live region.

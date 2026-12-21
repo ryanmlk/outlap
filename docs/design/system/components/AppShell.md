@@ -20,6 +20,10 @@ The frame of every page: sticky top navigation, a centred main column and a foot
 - Hover: `ink-muted` → `ink`.
 - Offline analyst: the OfflineBanner sits directly under the nav, never inside it.
 
+## Sizes and spacing
+
+- Nav height `nav-height` (56px), horizontal padding `space-4` (`space-6` from `bp-lg`), link gap `space-1` with `space-3` link padding; footer padding `space-6` vertical, `caption` text.
+
 ## Responsive
 
 - Below `bp-md` the links collapse into a menu button that opens a Sheet from the left; logo, theme toggle and account stay visible.
@@ -31,6 +35,7 @@ The frame of every page: sticky top navigation, a centred main column and a foot
 - Nav is a `<nav aria-label="Primary">` with a `<ul>` of links; the current page uses `aria-current="page"`.
 - The footer disclaimer is plain text (not an image) so it is read and translated.
 - Theme toggle is a button with `aria-pressed` and an accessible name “Dark theme”.
+- Keyboard and focus order: Focus order: skip link → logo (home) → primary links → theme toggle → account button → main → footer links. The phone menu Sheet traps focus and returns it to the menu button.
 
 ## The consumer provides
 

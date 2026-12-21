@@ -36,8 +36,8 @@ The live, browsable version of this system (with previews in both themes) is the
 
 ## Using this system
 
-- **Tokens** live in `tokens.json` (both themes per colour). The repo copy is in `docs/design/system/tokens/` as W3C Design Tokens JSON plus `tokens.css` (CSS custom properties, `[data-theme="dark"|"light"]`, OS preference fallback). Name a token by its role (`surface-1`, `ink-muted`, `tyre-soft`), never by its value.
-- **Components** are specified per folder in `components/<Name>/README.md` with a live preview. Styles live in `components/bundle.css` (class prefix `ol-`). `components/bundle.js` (`window.OutLap`) holds reference helpers: icons, the formatting rules (`OutLap.fmt`), the team-colour rule (`OutLap.team`) and a small SVG chart builder used by the previews. The production front end (Next.js) re-implements these as React components; the CSS and helper logic port directly.
+- **Tokens** live in `tokens/tokens.json` (W3C Design Tokens; both themes per colour) and `tokens/tokens.css` (CSS custom properties, `[data-theme="dark"|"light"]`, OS preference fallback). Name a token by its role (`surface-1`, `ink-muted`, `tyre-soft`), never by its value.
+- **Components** are specified in `components/<Name>.md` (live previews are in the artifact). Styles live in `components.css` (class prefix `ol-`). `outlap-helpers.js` (`window.OutLap`) holds reference helpers: icons, the formatting rules (`OutLap.fmt`), the team-colour rule (`OutLap.team`) and a small SVG chart builder used by the previews. The production front end (Next.js) re-implements these as React components; the CSS and helper logic port directly.
 - **Further sections:** *Content and sport conventions*, *Chart guidelines*, *Accessibility* (every contrast pair, both themes), *Clerk appearance mapping*.
 
 ## Colour
@@ -109,6 +109,58 @@ Short and functional: `duration-fast` 120ms (hover, toggles), `duration-base` 20
 ## Voice
 
 Plain, precise, knowledgeable. Write like a race engineer briefing a fan: short sentences, exact numbers, no hype, no exclamation marks. Say what happened and why it matters (“ALV lost 3 places in the second stint”), and when data is missing, say exactly what is missing (“Needs 5 clean laps from 2 drivers”).
+
+## Brief coverage (§4.1–§4.7)
+
+Every component in the design-system brief maps to a spec. Each spec has anatomy, variants, states, sizes and spacing, responsive behaviour and accessibility (roles, keyboard, focus order); the generator refuses to build a spec that misses one.
+
+| Brief | Item | Spec |
+|---|---|---|
+| 4.1 | App shell, footer disclaimer, image-credits link | AppShell |
+| 4.1 | Page header | PageHeader |
+| 4.1 | Breadcrumbs | Breadcrumbs |
+| 4.1 | Tabs, segmented controls | Tabs, SegmentedControl |
+| 4.1 | Season and event navigation | EventNav |
+| 4.1 | Dialogs, sheets, popovers, tooltips | Dialog, Sheet, Popover, Tooltip |
+| 4.2 | Data table | DataTable |
+| 4.2 | Driver identity, team identity | DriverChip, TeamBadge |
+| 4.2 | Tyre compound badge | TyreBadge |
+| 4.2 | Position change | PositionChange |
+| 4.2 | Time and delta display | TimeDelta |
+| 4.2 | Stat tile, status pills | StatTile, StatusPill |
+| 4.3 | Shared chart style | ChartFrame (+ *Chart guidelines*) |
+| 4.3 | Position, gap, lap-time charts | PositionChart, GapChart, LapTimeChart |
+| 4.3 | Telemetry traces | TelemetryTraces |
+| 4.3 | Tyre stint strip | StintStrip |
+| 4.3 | Scatter with trend line | PaceScatter |
+| 4.3 | Bar chart | CompoundBar |
+| 4.3 | Race event overlays | RaceOverlays |
+| 4.3 | Chart states | ChartStates |
+| 4.4 | Season / event / session / driver / lap pickers | Picker |
+| 4.4 | Segmented controls, toggles, checkboxes, radios, select, text input, search | SegmentedControl, Toggle, Choice, Select, TextInput |
+| 4.4 | Filter bar | FilterBar |
+| 4.4 | Analyst chat input (500 limit, send state) | ChatInput |
+| 4.4 | Copy-to-clipboard | CopyLink |
+| 4.5 | Loading skeletons | Skeleton, ChartStates |
+| 4.5 | Background job progress | JobProgress |
+| 4.5 | Limit reached | LimitNotice |
+| 4.5 | Offline banner | OfflineBanner |
+| 4.5 | Toasts, inline alerts, empty states | Toast, Alert, EmptyState |
+| 4.5 | Destructive confirmation | DestructiveConfirm |
+| 4.6 | Chat thread, streaming | ChatThread |
+| 4.6 | Tool-call step list | ToolSteps |
+| 4.6 | “Data used” panel | DataUsedPanel |
+| 4.6 | Inline chart card | InlineChartCard |
+| 4.6 | “Numbers checked” mark, flag figures | NumbersCheck |
+| 4.6 | Example conversation cards | ExampleConversation |
+| 4.6 | Quota indicator | QuotaIndicator |
+| 4.7 | Forms | FormField (+ TextInput, Select, Choice) |
+| 4.7 | Saved comparison card | SavedComparisonCard |
+| 4.7 | Favourite-driver selector | FavouriteDrivers |
+| 4.7 | Clerk sign-in / sign-up | *Clerk appearance mapping* |
+| 4.7 | Audit log, kill switches, permission control, API docs | AuditLogTable, KillSwitch, PermissionControl, ApiDocs |
+
+Button is a shared primitive used across all groups.
 
 ## Later phases (room left, not designed)
 

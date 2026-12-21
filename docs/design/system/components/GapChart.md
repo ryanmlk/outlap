@@ -16,6 +16,15 @@ Gap to the leader by lap for the drivers the user selects.
 
 - Pit laps: a hollow marker on the line. SC periods compress gaps — the band explains the drop.
 
+## Sizes and spacing
+
+- Height 280px; driver chips above the plot with `space-2` gap.
+
+## Responsive
+
+- Minimum plot width 560px, scrolls inside the card at 375px; chips wrap or move into a Sheet below `bp-md`.
+
 ## Accessibility
 
 - Direct end labels for ≤ 4 drivers; teammates dashed; tooltip lists gaps sorted by position.
+- Keyboard and focus order: Focus order: Gap/Interval control → driver chips → plot. In the plot ←/→ moves the lap and ↑/↓ cycles the highlighted driver.

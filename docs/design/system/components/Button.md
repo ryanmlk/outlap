@@ -22,7 +22,12 @@ Triggers an action; verb-first, sentence-case labels (“Compare drivers”, “
 
 - sm 28px (desktop table toolbars only), md 36px, lg 44px. Under `pointer: coarse` every button is at least 44px tall.
 
+## Responsive
+
+- Under `pointer: coarse` minimum height 44px; a page’s single primary action may go full-width below `bp-sm`.
+
 ## Accessibility
 
 - Use `<button>` for actions and `<a>` for navigation, styled the same.
 - Loading buttons keep focus and announce “Saving…” via a live region.
+- Keyboard and focus order: Enter and Space activate; buttons follow DOM order (no positive tabindex). Icon-only buttons show their Tooltip on focus.

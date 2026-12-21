@@ -9,6 +9,10 @@ Two to five mutually exclusive options that change how the current content is sh
 - Track (`surface-2`, hairline, `radius-md`, 2px padding).
 - Segments: `body-sm` labels; selected segment is `surface-1` with a `line-strong` border and `shadow-1`.
 
+## Variants
+
+- Text segments; icon segments (with `aria-label` and Tooltip).
+
 ## States
 
 - Default, hover (`ink`), selected, focus ring, disabled (whole control at `opacity-disabled`).

@@ -25,6 +25,10 @@ Dense, sortable tables for results, laps, pit stops and the audit log, with numb
 - Empty: EmptyState inside the wrapper (“No laps recorded for this session”).
 - Error: inline Alert above the table with Retry.
 
+## Sizes and spacing
+
+- Cell padding `space-3` (compact `space-2`); header 36px; first column min 56px; numeric columns sized to their widest value.
+
 ## Responsive
 
 - At 375px the results table keeps Pos, Driver (code only), Time/Gap and Status; other columns move into an expandable row detail or scroll horizontally with a sticky first column.
@@ -35,3 +39,4 @@ Dense, sortable tables for results, laps, pit stops and the audit log, with numb
 - Real `<table>` with `<caption>` (visually hidden if needed), `<th scope="col">`.
 - Sort buttons inside `<th>`; `aria-sort` on the active column.
 - Status abbreviations (DNF) carry a tooltip/`<abbr>` with the full term.
+- Keyboard and focus order: Tab reaches sort buttons in header order, then interactive cells row by row. Rows are not focusable unless selectable; selectable rows use a checkbox or link in the first cell.

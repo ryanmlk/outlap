@@ -16,6 +16,10 @@ A modal window for a short, focused task or confirmation.
 
 - Enters with fade + 8px rise over `duration-slow`; reduced motion: appears instantly.
 
+## Sizes and spacing
+
+- Max width 480px (form 560px), padding `space-6`, title-to-body `space-2`, body-to-actions `space-6`, action gap `space-2`.
+
 ## Responsive
 
 - Below `bp-md` dialogs that hold forms become a bottom Sheet; confirmations stay centred.

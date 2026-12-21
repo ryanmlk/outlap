@@ -20,6 +20,10 @@ Searchable combobox for season, event, session, driver and lap, showing rich ide
 
 - Closed, open, active option (`surface-2` + inset focus bar), selected (`surface-3`, check), disabled option (`ink-disabled`, not selectable), no results (“No drivers match ‘xyz’”), loading (skeleton options).
 
+## Sizes and spacing
+
+- Trigger `control-md`; options 36px (44px in Sheets); listbox max height 280px, padding `space-1`.
+
 ## Responsive
 
 - Below `bp-md` the listbox opens in a bottom Sheet with the search field focused and 44px options.

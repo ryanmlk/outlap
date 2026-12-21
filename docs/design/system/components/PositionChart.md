@@ -10,11 +10,19 @@ Running order for all 20 drivers lap by lap; favourites highlighted, everyone el
 - Direct labels: driver code at the right end of every line (muted codes in `ink-subtle`, highlighted in `ink`).
 - Race overlays behind the lines (SC, VSC, red flag, rain).
 
+## Variants
+
+- Full race; first N laps zoom (Sprint and short races keep full).
+
 ## States
 
 - Hover/focus a line or its end label: that driver highlights, others mute; the tooltip shows position, gap and tyre for that lap.
 - Selecting a driver in the legend/filter pins them.
 - No favourites: the top 3 finishers are highlighted.
+
+## Sizes and spacing
+
+- Height 320px (480px from `bp-lg`), end-label column 48px.
 
 ## Responsive
 
@@ -25,3 +33,4 @@ Running order for all 20 drivers lap by lap; favourites highlighted, everyone el
 - Muting uses lightness and width, highlighting adds the end label — identity never rests on hue.
 - Keyboard: ↑/↓ cycles the highlighted driver, ←/→ moves the lap.
 - Table view lists positions per lap.
+- Keyboard and focus order: Focus order: filter chips → plot. In the plot ↑/↓ cycles the highlighted driver, ←/→ moves the lap.

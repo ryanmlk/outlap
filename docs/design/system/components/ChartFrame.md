@@ -38,3 +38,4 @@ The shared chart style every Out Lap chart is built on: card, title, controls, l
 - Keyboard: the plot is focusable; ←/→ move the crosshair one lap (or 50 m), the tooltip content is mirrored into a polite live region.
 - Legend is present for ≥ 2 series; ≤ 4 series are also direct-labelled at line ends.
 - No heavy shadows, blurs or gradients on marks (2,000 points per series must render smoothly).
+- Keyboard and focus order: Focus order: header controls → legend/filter chips → plot (one tab stop) → Table toggle.

@@ -10,9 +10,17 @@ Switch between sibling views that each own the page body, such as the sessions o
 
 - Row of tab buttons on a hairline; the selected tab has `ink` text, weight 600 and a 2px `accent` underline.
 
+## Variants
+
+- Page tabs (sessions, as links) and View tabs (chart views, `role="tab"`).
+
 ## States
 
 - Default `ink-muted`; hover `ink`; selected; disabled (`ink-disabled`, e.g. a session with no data yet, with a tooltip saying why); focus ring.
+
+## Sizes and spacing
+
+- Tab height `control-lg` (44px), padding `space-3`, gap 0; underline 2px.
 
 ## Responsive
 

@@ -16,6 +16,10 @@ A panel that slides from the bottom (phone) or side (desktop) for pickers, filte
 
 - Slides in over `duration-slow` with `ease-standard`; reduced motion: no slide, fades instantly.
 
+## Sizes and spacing
+
+- Side sheet 400px; bottom sheet full width with `radius-lg` top corners; header `control-lg`, padding `space-4`.
+
 ## Responsive
 
 - Max height 90vh on phone; body scrolls, header and footer stay fixed.
@@ -24,3 +28,4 @@ A panel that slides from the bottom (phone) or side (desktop) for pickers, filte
 
 - Same as Dialog: modal, labelled, focus-trapped, Esc and close button dismiss.
 - Drag-to-dismiss is optional; the close button is always present.
+- Keyboard and focus order: Focus moves to the title or first field; Tab is trapped; Esc closes; focus returns to the trigger.
