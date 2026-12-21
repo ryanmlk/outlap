@@ -6,6 +6,8 @@ Out Lap is an unofficial, non-commercial web app for Formula 1 fans: explore any
 
 ## The direction in one line
 
+*Approved by the project owner on 21 December 2026 (issue #2).*
+
 **The pit wall at night.** A calm graphite instrument panel where the data is the colour. The chrome stays neutral so team colours, tyre compounds, timing colours and flags — which fans already read fluently — keep their meaning. One warm accent, *tyre-warmer orange*, marks what you can act on. (An out lap is the lap a driver spends bringing tyres up to temperature: the accent is that warmth.)
 
 ## Principles
