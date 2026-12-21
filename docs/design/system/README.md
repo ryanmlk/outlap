@@ -52,10 +52,10 @@ Neutrals are cool graphite. Each theme has four surface steps; text has three em
 | Accent | `accent`, `accent-hover`, `accent-ink`, `accent-soft`, `accent-soft-ink`, `focus` | Primary buttons, links, active nav, favourite rows, focus ring |
 | Feedback | `info`, `success`, `warning`, `danger` (+ `-bg`, `-border`), `danger-fill` | Alerts, toasts, status pills, validation |
 | Sport | `tyre-*`, `timing-*`, `flag-*`, `overlay-*` | Only for their sport meaning |
-| Deltas | `position-gain` (green ▲), `delta-gain` (blue), `delta-loss` (rose), `delta-neutral` | Places gained (green ▲) / lost (rose ▼); faster (blue) / slower (rose) time deltas |
+| Deltas | `position-gain` (green), `delta-gain` (= `position-gain`), `delta-loss` (rose), `delta-neutral` | Places gained (green ▲) / lost (rose ▼); faster (green −) / slower (rose +) time deltas |
 | Charts | `chart-*`, `cat-1` … `cat-8` | Chart chrome; categorical slots for series that are not teams or compounds |
 
-**Places gained are green ▲**, matching how fans read position changes. Time deltas stay blue (faster) / rose (slower), since green already means *personal best* in timing. Green ▲ and rose ▼ can be confused by red-green colour-blind users, so the arrow and number are always shown.
+**Places gained are green ▲**, matching how fans read position changes. Faster time deltas use the same green, slower ones rose. It is close to the `timing-personal` green, so the two are told apart by their marks: gains always carry a sign or arrow (−0.087, ▲2), personal bests carry ●. Green and rose can be confused by red-green colour-blind users, so the arrow, sign and number are always shown.
 
 **Team colours** come from the data each season and are not tokens. The team-colour rule (in *Chart guidelines*) adjusts any team colour to 3:1 against the chart surface in each theme and picks a legible ink for placeholders.
 

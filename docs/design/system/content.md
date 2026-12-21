@@ -52,4 +52,4 @@ Fans read meaning into these colours. Out Lap follows them closely and never reu
 | Chequered flag | `ink` on a checker icon | “Finish” text |
 | Rain | `overlay-rain` | Band or strip labelled “RAIN” |
 
-Colours that the UI uses for its *own* meanings are kept away from these: the brand `accent` is orange (not used by any convention), deltas are blue/rose, and feedback colours (info/success/warning/danger) only appear in alerts, pills and validation — never inside a chart.
+Colours that the UI uses for its *own* meanings are kept away from these: the brand `accent` is orange (not used by any convention), deltas are green/rose and always carry a sign or arrow, and feedback colours (info/success/warning/danger) only appear in alerts, pills and validation — never inside a chart.

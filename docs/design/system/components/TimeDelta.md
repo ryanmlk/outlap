@@ -9,7 +9,7 @@ Lap times, sector times, gaps, intervals and deltas, formatted to the content ru
 ## Variants
 
 - Timing colours: overall best `timing-overall` (purple) + ◆; personal best `timing-personal` (green) + ●; slower than PB `timing-slower` (yellow, sectors only). Optional cell tint `timing-*-bg`.
-- Delta: faster `delta-gain` / slower `delta-loss`, always with the sign and, where space allows, the word (“faster”, “slower”) or “A vs B” label.
+- Delta: faster `delta-gain` (green, same as `position-gain`) / slower `delta-loss` (rose), always with the sign and, where space allows, the word (“faster”, “slower”) or “A vs B” label.
 
 ## Accessibility
 

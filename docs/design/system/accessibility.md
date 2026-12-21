@@ -48,8 +48,8 @@ Every text/background pair the system uses, computed from `tokens.json` (WCAG 2.
 | `timing-personal` | `timing-personal-bg` | 8.82 ✓ | 6.38 ✓ | 4.5:1 |
 | `timing-slower` | `surface-1` | 11.73 ✓ | 5.93 ✓ | 4.5:1 |
 | `timing-slower` | `surface-2` | 10.80 ✓ | 5.28 ✓ | 4.5:1 |
-| `delta-gain` | `surface-1` | 7.07 ✓ | 6.70 ✓ | 4.5:1 |
-| `delta-gain` | `surface-2` | 6.51 ✓ | 5.98 ✓ | 4.5:1 |
+| `delta-gain` | `surface-1` | 9.31 ✓ | 7.13 ✓ | 4.5:1 |
+| `delta-gain` | `surface-2` | 8.57 ✓ | 6.36 ✓ | 4.5:1 |
 | `delta-loss` | `surface-1` | 6.67 ✓ | 6.29 ✓ | 4.5:1 |
 | `delta-loss` | `surface-2` | 6.15 ✓ | 5.60 ✓ | 4.5:1 |
 | `position-gain` | `surface-1` | 9.31 ✓ | 7.13 ✓ | 4.5:1 |
@@ -83,7 +83,7 @@ Every text/background pair the system uses, computed from `tokens.json` (WCAG 2.
 | `flag-red` | `surface-1` | 4.77 ✓ | 6.47 ✓ | 3:1 |
 | `flag-yellow` | `surface-1` | 11.73 ✓ | 4.92 ✓ | 3:1 |
 | `chart-crosshair` | `surface-1` | 10.89 ✓ | 10.31 ✓ | 3:1 |
-| `delta-gain` | `surface-1` | 7.07 ✓ | 6.70 ✓ | 3:1 |
+| `delta-gain` | `surface-1` | 9.31 ✓ | 7.13 ✓ | 3:1 |
 | `delta-loss` | `surface-1` | 6.67 ✓ | 6.29 ✓ | 3:1 |
 | `position-gain` | `surface-1` | 9.31 ✓ | 7.13 ✓ | 3:1 |
 
