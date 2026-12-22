@@ -225,10 +225,10 @@ These are not built in Phase 1. They are listed so today's paths don't get in th
 ## Decided
 
 - **Analyst has a public introduction** (2026-12-22). Signed-out visitors see the example conversations and a sign-in button, so recruiters can see how the analyst works before using the demo account. Asking a question still needs login.
+- **Driver and compound comparison are public** (2026-12-22). Only saving a comparison needs login.
 
-## Decisions to confirm
+## Decision to confirm
 
-The PRD doesn't settle these. The map uses the choices below.
+The PRD doesn't settle this. The map uses the choice below.
 
-1. **Driver and compound comparison are public.** The PRD lists "F1 data pages" as public without naming these two. Only saving needs login.
-2. **The public-route list in PRD §12.1 needs four additions:** Home, Image credits, Privacy and Account deleted.
+1. **The public-route list in PRD §12.1 needs four additions:** Home, Image credits, Privacy and Account deleted.

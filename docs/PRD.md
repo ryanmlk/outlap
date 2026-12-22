@@ -428,7 +428,7 @@ Security work ships with each feature in Phase 1. It is not a later phase.
   | `app_migrator` | Schema migrations in CI/deploy | DDL. Never used by the running app |
 
 - **Deny by default for routes:**
-  - Clerk middleware requires a logged-in session for every route, except those listed in a public-route allowlist: F1 data pages, the analyst introduction and its example conversations, read-only shared comparisons, login and sign-up, health, and the Clerk webhook endpoint (which checks the webhook signature instead).
+  - Clerk middleware requires a logged-in session for every route, except those listed in a public-route allowlist: F1 data pages (including driver and compound comparison), the analyst introduction and its example conversations, read-only shared comparisons, login and sign-up, health, and the Clerk webhook endpoint (which checks the webhook signature instead).
   - Admin routes also require the `admin` role.
   - The route manifest and API docs are **never** public (§12.4).
 - **Demo account:**
@@ -496,7 +496,7 @@ Security work ships with each feature in Phase 1. It is not a later phase.
   - One grantable permission: `api_docs:read`.
   - Both are stored in Clerk `publicMetadata`, which only our backend can write.
   - Admin routes re-check the role against Clerk's Backend API on every request, not only the token claims, so a revoked role stops working at once.
-- **Public by design:** F1 data, the example analyst conversations, and saved comparisons opened by share slug (read-only). Editing or deleting a shared comparison still requires its owner.
+- **Public by design:** F1 data (including driver and compound comparison), the example analyst conversations, and saved comparisons opened by share slug (read-only). Editing or deleting a shared comparison still requires its owner.
 - **Route manifest:** every route is listed in one manifest with its access rule (public / user / owner / admin / `api_docs:read`). Tests iterate the manifest (§13), and a route missing from it fails CI.
 - **Route manifest and API docs are private:**
   - The manifest and the API docs (`/admin/api-docs` and its OpenAPI JSON) are available only to admins, and to a demo account the admin has granted `api_docs:read`.
