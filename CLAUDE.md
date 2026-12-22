@@ -24,7 +24,7 @@ The PRD is the source of truth: `docs/PRD.md`. When this file and the PRD disagr
 - **Auth:** Clerk. Roles and the `api_docs:read` permission live in Clerk `publicMetadata`, which only the backend writes.
 - **AI analyst:**
   - Talks to any OpenAI-compatible endpoint, starting with a local model on the developer's laptop. Switching models is a config change, not a code change.
-  - Login is required.
+  - Login is required to ask questions. The analyst introduction page and its example conversations are public.
   - Tools are read-only, with hand-written SQL, and run under the `app_analyst` role. Answers never contain free-written numbers: every figure comes from a tool result and is checked against it.
   - When the model can't be reached, the analyst shows an offline state with saved example conversations.
 - **Scope rules:** tyre analysis is a compound comparison of lap times. No tyre wear or fuel load data exists, so never claim to show either. Live timing is Phase 4 only.
