@@ -132,17 +132,19 @@ The top navigation, account button and footer are on every page, so the tables l
 
 Error pages are public and have no path of their own. They appear at the address the user asked for, so refreshing tries it again.
 
-| Page | Status | When it appears | Ways out |
-|---|---|---|---|
-| Not found | 404 | An unknown address, a season, event or session that doesn't exist, or a page or record the user may not see | Home; newest season |
-| Shared comparison unavailable | 404 | A `/c/…` link that was deleted or never existed | Home; Compare |
-| Too many requests | 429 | The visitor passed the page-read limit (PRD §12.5) | Says how long to wait; "Try again" |
-| Something went wrong | 500 | An unexpected error in one page. The top nav and footer still work | "Try again"; Home |
-| Out Lap couldn't load | 500 | An error in the app frame itself, so there is no top nav. The page stands alone | "Reload"; Home |
-| Temporarily unavailable | 503 | The database can't be reached. Pages already cached still open | "Try again"; Home |
-| Access blocked | 403 | The visitor's IP or browser is on the blocklist (PRD §12.8) | None. Plain message with no reason given |
+There is one page per error code. Only the message and the ways out change with the situation.
 
-- The Not found page is identical in every case, so it never hints that something exists.
+| Page | Situation | Message | Ways out |
+|---|---|---|---|
+| **404 Not found** | An unknown address, a season, event or session that doesn't exist, or a page or record the user may not see | "Page not found" | Home; newest season |
+| | A `/c/…` link that was deleted or never existed | "This comparison doesn't exist or is no longer shared" | Home; Compare |
+| **429 Too many requests** | The visitor passed the page-read limit (PRD §12.5) | How long to wait | "Try again" |
+| **500 Something went wrong** | An unexpected error in one page | "Something went wrong" | "Try again"; Home |
+| | An error in the app frame itself, so the page shows without the top nav | "Out Lap couldn't load" | "Reload"; Home |
+| **503 Temporarily unavailable** | The database can't be reached. Pages already cached still open | "Out Lap is temporarily unavailable" | "Try again"; Home |
+| **403 Access blocked** | The visitor's IP or browser is on the blocklist (PRD §12.8) | Plain message with no reason given | None |
+
+- The 404 message never hints that something exists. A page the user may not see gets the same message as an unknown address, and a deleted share link gets the same message as one that never existed.
 - The 500 and 503 pages show a request ID to quote in a bug report. No error page shows technical details.
 - A signed-out visitor on a page that needs login goes to `/sign-in`, not to an error page.
 - Every error page keeps the unofficial-project disclaimer.
@@ -192,7 +194,7 @@ The choices live in the URL, so a comparison can be refreshed, bookmarked and re
 2. The comparison appears in Saved comparisons. Opening it goes to `/compare` with the saved choices filled in.
 3. Sharing creates a `/c/[slug]` link, which anyone can open without signing in. The page is read-only.
 4. "Open in Compare" on a shared page starts a separate, editable copy of the choices. It never changes the owner's version.
-5. When the owner deletes it, the link shows the Shared comparison unavailable page: "This comparison doesn't exist or is no longer shared". A link that never existed shows the same page.
+5. When the owner deletes it, the link shows the 404 page with the message "This comparison doesn't exist or is no longer shared". A link that never existed shows the same message.
 
 Only driver comparisons can be saved, as PRD §7.4 describes.
 
@@ -251,4 +253,4 @@ These are not built in Phase 1. They are listed so today's paths don't get in th
 - **Analyst has a public introduction** (2026-12-22). Signed-out visitors see the example conversations and a sign-in button, so recruiters can see how the analyst works before using the demo account. Asking a question still needs login.
 - **Driver and compound comparison are public** (2026-12-22). Only saving a comparison needs login.
 - **Home, Image credits, Privacy and Account deleted are public**, and added to the list in PRD §12.1 (2026-12-22).
-- **Out Lap has its own error pages** (2026-12-22), listed under Error pages.
+- **Out Lap has its own error pages, one per error code** (2026-12-22). The message changes with the situation, as listed under Error pages.

@@ -133,7 +133,7 @@ Deliverables, all committed to `docs/design/`:
    - Login/sign-up (Clerk components styled to match), account (favourites, saved comparisons, download my data, delete account), shared comparison view
    - Admin: security page (audit log, alerts, kill switches), API docs, permissions (granting the demo account API docs access)
    - Information: image credits, privacy, account deleted
-   - Error pages: not found (404), shared comparison unavailable (404), too many requests (429), something went wrong (500), app couldn't load (500), temporarily unavailable (503), access blocked (403)
+   - Error pages, one per code with a message that fits the situation: not found (404), too many requests (429), something went wrong (500), temporarily unavailable (503), access blocked (403)
 3. **Visual language:** covered by the design system (item 0), including team colours and logos, driver photos (§4.1), and the placeholder look used when images are switched off.
 4. **Data model:** an ERD of the tables in §9, with keys, indexes and size estimates.
 5. **API contract:** the list of route handlers with request and response shapes.
