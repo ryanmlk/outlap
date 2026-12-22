@@ -46,8 +46,9 @@ flowchart LR
   Any["Any page"] -->|Sign in| SignIn["Sign in<br/>/sign-in"]
   SignIn <--> SignUp["Sign up<br/>/sign-up"]
   SignIn -->|back to where they were| Any
-  Any -->|top nav, login needed| Analyst["Analyst<br/>/analyst"]
-  Analyst --> Conversation["Past conversation<br/>/analyst/id"]
+  Any -->|top nav| Analyst["Analyst<br/>/analyst"]
+  Analyst -->|signed out| SignIn
+  Analyst -->|signed in| Conversation["Past conversation<br/>/analyst/id"]
   Analyst --> Example["Example conversation<br/>/analyst/examples/slug"]
   Any -->|account menu| Account["Profile<br/>/account"]
   Account --- Favourites["Favourites<br/>/account/favourites"]
@@ -83,9 +84,14 @@ The top navigation, account button and footer are on every page, so the tables l
 
 | Page | Path | Access | Ways in | Back |
 |---|---|---|---|---|
-| Analyst (new question) | `/analyst` | user | "Analyst" in the top nav; Home | Logo to Home |
+| Analyst | `/analyst` | public; asking a question needs **user** | "Analyst" in the top nav; Home; back from sign-in | Logo to Home |
 | Past conversation | `/analyst/[id]` | owner | The list of the user's last 20 conversations on the analyst page | Link to the analyst page |
-| Example conversation | `/analyst/examples/[slug]` | user | Example cards on the analyst page, when it is offline or the thread is empty | Link to the analyst page |
+| Example conversation | `/analyst/examples/[slug]` | public | Example cards on the analyst page: always when signed out; when signed in, if it is offline or the thread is empty | Link to the analyst page; when signed out, also "Sign in" |
+
+- **Signed out:** `/analyst` is an introduction. It shows the example conversations and a "Sign in to ask a question" button in place of the question box. It never calls the model.
+- **Signed in:** the same path shows the question box, the user's past conversations and the daily quota.
+- The button leads to `/sign-in`, where a recruiter can choose "Use demo account". They then return to `/analyst`, or to the example they were reading.
+- Example conversations are read-only, labelled as AI-generated and show their "Data used" panel. They hold no user data.
 
 ### Sign-in and account
 
@@ -182,7 +188,7 @@ It uses the same pages as any user, except that Profile hides the password and e
 
 | State | What the user sees |
 |---|---|
-| Analyst offline, or switched off by the admin | `/analyst` still opens, with a banner and the example conversations |
+| Analyst offline, or switched off by the admin | `/analyst` still opens, with a banner and the example conversations. When signed out, the sign-in button stays |
 | Daily question limit reached | `/analyst` and past conversations still open; the question box is disabled |
 | Telemetry not stored, fetch limit reached, or fetches switched off | `/compare` still opens with lap times; only the telemetry area shows the message |
 | Sign-ups switched off | `/sign-up` still opens and says sign-ups are closed, with a link to Sign in |
@@ -216,10 +222,13 @@ These are not built in Phase 1. They are listed so today's paths don't get in th
 | §6 screens: security, API docs, permissions | Admin pages |
 | §4.1 image credits, §12.6 privacy page | Image credits, Privacy |
 
+## Decided
+
+- **Analyst has a public introduction** (2026-12-22). Signed-out visitors see the example conversations and a sign-in button, so recruiters can see how the analyst works before using the demo account. Asking a question still needs login.
+
 ## Decisions to confirm
 
-The PRD doesn't settle these. The map uses the first choice in each.
+The PRD doesn't settle these. The map uses the choices below.
 
-1. **Signed-out visitors on Analyst go to sign-in.** This follows the PRD's "login required" literally. The alternative is a public page with the example conversations and a sign-in button, so a recruiter sees the analyst before logging in.
-2. **Driver and compound comparison are public.** The PRD lists "F1 data pages" as public without naming these two. Only saving needs login.
-3. **The public-route list in PRD §12.1 needs four additions:** Home, Image credits, Privacy and Account deleted.
+1. **Driver and compound comparison are public.** The PRD lists "F1 data pages" as public without naming these two. Only saving needs login.
+2. **The public-route list in PRD §12.1 needs four additions:** Home, Image credits, Privacy and Account deleted.

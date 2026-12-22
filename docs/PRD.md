@@ -200,7 +200,7 @@ Measured tyre wear and fuel loads are not available, so this compares compounds 
 - Login and sign-up are protected by Clerk (account lockout, bot check on sign-up). Every mutation is rate-limited (§12.5), and every critical action is audited (§12.7).
 
 ### 7.5 AI race analyst
-- **Login required.**
+- **Login required to ask questions.** Signed-out visitors can open the analyst page. It shows the saved example conversations and a sign-in button, so they can see how the analyst works before logging in, for example with the demo account. It never calls the model for them.
 - **Model connection:** any OpenAI-compatible API, set by config (`LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY`). Phase 1 uses a small local model on the developer's laptop (Ollama or LM Studio), reached from Vercel through a Cloudflare Tunnel protected by a secret token. Swapping to a hosted model later is a config change.
 - **Tools:** read-only and parameterised, with hand-written SQL. The model never writes SQL. Starting list (finalised in Phase 0):
   - `find_session(season, event, session_type)`
@@ -428,7 +428,7 @@ Security work ships with each feature in Phase 1. It is not a later phase.
   | `app_migrator` | Schema migrations in CI/deploy | DDL. Never used by the running app |
 
 - **Deny by default for routes:**
-  - Clerk middleware requires a logged-in session for every route, except those listed in a public-route allowlist: F1 data pages, read-only shared comparisons, login and sign-up, health, and the Clerk webhook endpoint (which checks the webhook signature instead).
+  - Clerk middleware requires a logged-in session for every route, except those listed in a public-route allowlist: F1 data pages, the analyst introduction and its example conversations, read-only shared comparisons, login and sign-up, health, and the Clerk webhook endpoint (which checks the webhook signature instead).
   - Admin routes also require the `admin` role.
   - The route manifest and API docs are **never** public (§12.4).
 - **Demo account:**
@@ -496,7 +496,7 @@ Security work ships with each feature in Phase 1. It is not a later phase.
   - One grantable permission: `api_docs:read`.
   - Both are stored in Clerk `publicMetadata`, which only our backend can write.
   - Admin routes re-check the role against Clerk's Backend API on every request, not only the token claims, so a revoked role stops working at once.
-- **Public by design:** F1 data, and saved comparisons opened by share slug (read-only). Editing or deleting a shared comparison still requires its owner.
+- **Public by design:** F1 data, the example analyst conversations, and saved comparisons opened by share slug (read-only). Editing or deleting a shared comparison still requires its owner.
 - **Route manifest:** every route is listed in one manifest with its access rule (public / user / owner / admin / `api_docs:read`). Tests iterate the manifest (§13), and a route missing from it fails CI.
 - **Route manifest and API docs are private:**
   - The manifest and the API docs (`/admin/api-docs` and its OpenAPI JSON) are available only to admins, and to a demo account the admin has granted `api_docs:read`.
@@ -700,7 +700,7 @@ Facts checked against Vercel's docs on 2026-12-14; re-check at deployment.
 - Redis-based queue and cache (option B).
 - Next.js for both UI and API.
 - AI: a local laptop model first, through a swappable OpenAI-compatible connection; offline mode with saved examples; a hosted model to be researched later.
-- The analyst requires login.
+- Asking the analyst a question requires login. Its introduction page and example conversations are public.
 - Anyone can trigger new telemetry fetches, within hourly caps (§8.3).
 - Name: **Out Lap** (the warm-up lap after a pit stop). Chosen after checking GitHub and the app stores: Pit Wall, Lights Out, Undercut, Box Box, Purple Sector and Race Engineer all clash with existing F1 apps or popular repos. Hammer Time was dropped because it is tied to one driver.
 - Security requirements (§12):
