@@ -132,6 +132,8 @@ Deliverables, all committed to `docs/design/`:
    - Analyst chat (streaming, "Data used" panel, inline chart, offline state with examples, daily limit reached)
    - Login/sign-up (Clerk components styled to match), account (favourites, saved comparisons, download my data, delete account), shared comparison view
    - Admin: security page (audit log, alerts, kill switches), API docs, permissions (granting the demo account API docs access)
+   - Information: image credits, privacy, account deleted
+   - Error pages: not found (404), shared comparison unavailable (404), too many requests (429), something went wrong (500), app couldn't load (500), temporarily unavailable (503), access blocked (403)
 3. **Visual language:** covered by the design system (item 0), including team colours and logos, driver photos (§4.1), and the placeholder look used when images are switched off.
 4. **Data model:** an ERD of the tables in §9, with keys, indexes and size estimates.
 5. **API contract:** the list of route handlers with request and response shapes.
@@ -428,7 +430,7 @@ Security work ships with each feature in Phase 1. It is not a later phase.
   | `app_migrator` | Schema migrations in CI/deploy | DDL. Never used by the running app |
 
 - **Deny by default for routes:**
-  - Clerk middleware requires a logged-in session for every route, except those listed in a public-route allowlist: F1 data pages (including driver and compound comparison), the analyst introduction and its example conversations, read-only shared comparisons, login and sign-up, health, and the Clerk webhook endpoint (which checks the webhook signature instead).
+  - Clerk middleware requires a logged-in session for every route, except those listed in a public-route allowlist: Home, F1 data pages (including driver and compound comparison), the analyst introduction and its example conversations, read-only shared comparisons, login and sign-up, image credits, privacy, the account-deleted page, error pages, health, and the Clerk webhook endpoint (which checks the webhook signature instead).
   - Admin routes also require the `admin` role.
   - The route manifest and API docs are **never** public (§12.4).
 - **Demo account:**
